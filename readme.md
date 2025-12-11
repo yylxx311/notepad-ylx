@@ -6,28 +6,32 @@
 
 (1)在主界面点击红色矩形所示按钮，新建笔记并进入编辑界面
 
-![Alt Text](./运行结果截图/初始应用功能1.1.png)
+![434b6777f42150dd959e033dce3d767d](C:\Users\大红花花水晶蝴蝶\xwechat_files\wxid_zn9aw7wol6p12_f384\temp\RWTemp\2025-12\9e20f478899dc29eb19741386f9343c8\434b6777f42150dd959e033dce3d767d.png)
 
 **实现说明：**
+
 - 在`NotesList.java`的`onOptionsItemSelected`方法中，点击`menu_add`菜单项时，通过`Intent.ACTION_INSERT`启动`NoteEditor`活动
 - `NoteEditor`活动通过`Intent.ACTION_INSERT`或`Intent.ACTION_EDIT`来区分新建和编辑模式
 - 新建笔记时，`NotePadProvider`的`insert`方法会在数据库中创建一条新记录
 
 **相关代码位置：**
+
 - `NotesList.java` 第374-381行：处理新建笔记的菜单点击事件
 - `NoteEditor.java` 第178-199行：处理`ACTION_INSERT`动作，创建新笔记
 - `NotePadProvider.java` 第504-577行：实现笔记插入到数据库的逻辑
 
 (2)进入笔记编辑界面后，可进行笔记编辑
 
-![Alt Text](./运行结果截图/初始应用功能1.2.png)
+![Alt Text](file:///C:/Users/%E5%A4%A7%E7%BA%A2%E8%8A%B1%E8%8A%B1%E6%B0%B4%E6%99%B6%E8%9D%B4%E8%9D%B6/Desktop/%E7%A7%BB%E5%8A%A8%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/%E5%9B%BE%E7%89%87/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251211202528_350_26.png)
 
 **实现说明：**
+
 - 编辑界面使用自定义的`LinedEditText`类（继承自`EditText`），提供带行线的编辑体验
 - 笔记内容通过`ContentProvider`机制从SQLite数据库读取和保存
 - 在`onPause()`方法中自动保存笔记内容，无需手动点击保存按钮
 
 **相关代码位置：**
+
 - `NoteEditor.java` 第99-147行：`LinedEditText`自定义视图类，绘制行线
 - `NoteEditor.java` 第356-396行：`onPause()`方法中实现自动保存逻辑
 - `res/layout/note_editor.xml`：编辑界面的布局文件
@@ -36,26 +40,30 @@
 
 (1)在笔记编辑界面中点击菜单，显示的菜单条目中有"Edit title"
 
-![Alt Text](./运行结果截图/初始应用功能2.1.png)
+![Alt Text](file:///C:/Users/%E5%A4%A7%E7%BA%A2%E8%8A%B1%E8%8A%B1%E6%B0%B4%E6%99%B6%E8%9D%B4%E8%9D%B6/Desktop/%E7%A7%BB%E5%8A%A8%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/%E5%9B%BE%E7%89%87/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251211202528_346_26.png)
 
 **实现说明：**
+
 - 编辑界面的菜单定义在`editor_options_menu.xml`中
 - 通过`Intent.CATEGORY_ALTERNATIVE`机制，系统会自动添加可用的替代操作，包括编辑标题功能
 
 **相关代码位置：**
+
 - `res/menu/editor_options_menu.xml`：编辑界面菜单定义
 - `NoteEditor.java` 第421-424行：添加替代操作菜单项
 
 (2)点击"Edit title"，可编辑笔记标题
 
-![Alt Text](./运行结果截图/初始应用功能2.2.png)
+![Alt Text](file:///C:/Users/%E5%A4%A7%E7%BA%A2%E8%8A%B1%E8%8A%B1%E6%B0%B4%E6%99%B6%E8%9D%B4%E8%9D%B6/Desktop/%E7%A7%BB%E5%8A%A8%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/%E5%9B%BE%E7%89%87/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251211202528_347_26.png)
 
 **实现说明：**
+
 - `TitleEditor`活动专门用于编辑笔记标题
 - 使用对话框主题（`Theme.Holo.Dialog`）显示为浮动窗口
 - 在`onPause()`方法中自动保存标题更改
 
 **相关代码位置：**
+
 - `TitleEditor.java`：完整的标题编辑活动实现
 - `res/layout/title_editor.xml`：标题编辑对话框布局
 - `AndroidManifest.xml` 第66-87行：`TitleEditor`活动的配置，使用对话框主题
@@ -64,14 +72,16 @@
 
 在进行笔记的新建和编辑后，在主界面中呈现笔记列表。在初始应用中背景颜色为黑色，字体颜色为白色，且笔记列表中的每个条目都只显示笔记标题
 
-![Alt Text](./运行结果截图/初始应用功能3.png)
+![Alt Text](file:///C:/Users/%E5%A4%A7%E7%BA%A2%E8%8A%B1%E8%8A%B1%E6%B0%B4%E6%99%B6%E8%9D%B4%E8%9D%B6/Desktop/%E7%A7%BB%E5%8A%A8%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/%E5%9B%BE%E7%89%87/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20251211202528_348_26.png)
 
 **实现说明：**
+
 - `NotesList`继承自`ListActivity`，使用`SimpleCursorAdapter`将数据库查询结果绑定到列表视图
 - 列表项布局使用`noteslist_item.xml`，包含标题和修改时间的显示
 - 默认排序方式为按修改时间降序（`modified DESC`）
 
 **相关代码位置：**
+
 - `NotesList.java` 第56-225行：列表活动的核心实现
 - `res/layout/noteslist_item.xml`：列表项布局，包含两个`TextView`（标题和时间）
 - `NotePadProvider.java` 第124行：定义默认排序顺序
@@ -270,7 +280,7 @@ public boolean onCreateOptionsMenu(Menu menu) {
 private void performQuery() {
     String selection = null;
     String[] selectionArgs = null;
-    
+
     // If there's a search query, filter by title or content
     if (!TextUtils.isEmpty(mSearchQuery)) {
         selection = NotePad.Notes.COLUMN_NAME_TITLE + " LIKE ? OR " + 
@@ -278,7 +288,7 @@ private void performQuery() {
         String searchPattern = "%" + mSearchQuery + "%";
         selectionArgs = new String[] { searchPattern, searchPattern };
     }
-    
+
     // Performs a query using ContentResolver
     Cursor cursor = getContentResolver().query(
         getIntent().getData(),
@@ -287,13 +297,14 @@ private void performQuery() {
         selectionArgs,
         NotePad.Notes.DEFAULT_SORT_ORDER
     );
-    
+
     // Creates the backing adapter for the ListView
     // ... 创建适配器并设置到列表
 }
 ```
 
 **实现要点：**
+
 - 使用`LIKE`操作符和`%`通配符实现模糊匹配
 - 搜索范围包括标题和笔记内容
 - 当搜索内容为空时，`selection`为`null`，显示所有笔记
@@ -429,6 +440,7 @@ else if (id == R.id.menu_background) {
 ```
 
 **注意：** 当前实现中，背景颜色是全局设置，不是针对单个笔记的。如果要实现每个笔记独立的背景颜色，需要：
+
 - 在数据库中添加颜色字段（`COLUMN_NAME_BACK_COLOR`）
 - 创建自定义的`CursorAdapter`来根据颜色字段设置列表项背景
 - 在`NoteEditor`中读取和保存每个笔记的颜色
@@ -480,32 +492,32 @@ private void exportNote() {
         Toast.makeText(this, R.string.export_failed, Toast.LENGTH_SHORT).show();
         return;
     }
-    
+
     try {
         int colTitleIndex = mCursor.getColumnIndex(NotePad.Notes.COLUMN_NAME_TITLE);
         int colNoteIndex = mCursor.getColumnIndex(NotePad.Notes.COLUMN_NAME_NOTE);
         String title = mCursor.getString(colTitleIndex);
         String note = mCursor.getString(colNoteIndex);
-        
+
         // Create export directory
         File exportDir = new File(Environment.getExternalStoragePublicDirectory(
             Environment.DIRECTORY_DOCUMENTS), "NotePad");
         if (!exportDir.exists()) {
             exportDir.mkdirs();
         }
-        
+
         // Create filename with timestamp
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault());
         String filename = title.replaceAll("[^a-zA-Z0-9]", "_") + "_" + 
                         sdf.format(new Date()) + ".txt";
         File file = new File(exportDir, filename);
-        
+
         // Write note to file
         FileWriter writer = new FileWriter(file);
         writer.write(title + "\n\n");
         writer.write(note);
         writer.close();
-        
+
         Toast.makeText(this, R.string.export_success, Toast.LENGTH_SHORT).show();
     } catch (IOException e) {
         Log.e(TAG, "Failed to export note", e);
@@ -532,6 +544,7 @@ else if (id == R.id.menu_export) {
 ```
 
 **实现要点：**
+
 - 导出文件保存在`Documents/NotePad`目录
 - 文件名格式：`标题_时间戳.txt`，其中标题中的特殊字符会被替换为下划线
 - 文件内容包含标题和笔记正文
@@ -658,6 +671,7 @@ private int[] viewIDs = { android.R.id.text1, R.id.text2 };
 ```
 
 **实现要点：**
+
 - 通过改变`ContentResolver.query()`方法的`sortOrder`参数来实现不同的排序
 - 创建时间排序：使用`COLUMN_NAME_CREATE_DATE DESC`
 - 修改时间排序：使用`DEFAULT_SORT_ORDER`（即`modified DESC`）
@@ -695,6 +709,7 @@ private int[] viewIDs = { android.R.id.text1, R.id.text2 };
 - 在编辑界面可以通过菜单项切换待办状态
 
 **相关代码位置：**
+
 - `NotePad.java` 第158行：定义`COLUMN_NAME_IS_TODO`常量
 - `NotePadProvider.java` 第204行：数据库表创建时添加`is_todo`列
 - `NotesList.java` 第191-211行：在`bindView`方法中处理待办事项的显示
@@ -709,6 +724,7 @@ private int[] viewIDs = { android.R.id.text1, R.id.text2 };
 - 在主界面菜单中可以选择"粘贴"选项，从剪贴板创建新笔记
 
 **相关代码位置：**
+
 - `NotesList.java` 第548-561行：复制笔记到剪贴板的实现
 - `NotesList.java` 第382-389行：粘贴操作的实现
 - `NoteEditor.java` 第607-668行：`performPaste`方法处理粘贴逻辑
@@ -718,6 +734,7 @@ private int[] viewIDs = { android.R.id.text1, R.id.text2 };
 在编辑界面中，如果笔记内容被修改，菜单中会显示"撤销更改"选项，可以恢复到保存前的状态。
 
 **相关代码位置：**
+
 - `NoteEditor.java` 第431-440行：根据内容是否改变显示/隐藏撤销选项
 - `NoteEditor.java` 第738-754行：`cancelNote`方法实现撤销逻辑
 
@@ -729,6 +746,7 @@ private int[] viewIDs = { android.R.id.text1, R.id.text2 };
 - 在`onUpgrade`方法中处理版本升级，添加新字段（如`is_todo`）
 
 **相关代码位置：**
+
 - `NotePadProvider.java` 第66行：定义数据库版本
 - `NotePadProvider.java` 第216-227行：`onUpgrade`方法实现版本升级逻辑
 
@@ -748,25 +766,30 @@ private int[] viewIDs = { android.R.id.text1, R.id.text2 };
 ### 2.主要组件
 
 - **Activities：**
+  
   - `NotesList`：主列表界面
   - `NoteEditor`：笔记编辑界面
   - `TitleEditor`：标题编辑对话框
   - `NotesLiveFolder`：Live Folder支持
 
 - **ContentProvider：**
+  
   - `NotePadProvider`：提供数据访问接口
 
 - **数据契约：**
+  
   - `NotePad`：定义URI、MIME类型、列名等常量
 
 ### 3.用户界面
 
 - **布局文件：**
+  
   - `noteslist_item.xml`：列表项布局
   - `note_editor.xml`：编辑界面布局
   - `title_editor.xml`：标题编辑对话框布局
 
 - **菜单文件：**
+  
   - `list_options_menu.xml`：主界面菜单
   - `editor_options_menu.xml`：编辑界面菜单
   - `list_context_menu.xml`：列表上下文菜单
@@ -790,4 +813,3 @@ private int[] viewIDs = { android.R.id.text1, R.id.text2 };
 **文档生成时间：** 2024年
 **应用版本：** 基于Android NotePad示例应用
 **开发环境：** Android Studio
-
